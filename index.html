@@ -370,6 +370,110 @@
     /* ─── CASE STUDY ─── */
     #case-study { background:var(--bg-deep); }
 
+    /* ─── PRICING ─── */
+    #pricing { background:linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-dark) 100%); }
+    .pricing-wrap { max-width:1180px; margin:0 auto; }
+    .pricing-sub-title { font-size:1.25rem; font-weight:700; margin:4rem 0 1.25rem; }
+    .pricing-sub-title small { display:block; font-size:.88rem; font-weight:400; color:var(--text-muted); margin-top:.3rem; }
+
+    .size-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+    .size-card {
+      padding:1.25rem 1.3rem; border-radius:16px; border:1px solid var(--border); background:var(--card-bg);
+    }
+    .size-card h4 { font-size:.98rem; font-weight:700; }
+    .size-card .size-emp { font-size:.82rem; color:var(--text-dim); margin-bottom:.6rem; }
+    .size-card .size-mult {
+      font-size:1.15rem; font-weight:800;
+      background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+
+    .plans-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; align-items:stretch; }
+    .plan-card {
+      position:relative; display:flex; flex-direction:column;
+      padding:2.25rem 2rem; border-radius:20px; border:1px solid var(--border); background:var(--card-bg);
+    }
+    .plan-card.featured {
+      border-color:rgba(123,63,240,.6);
+      background:linear-gradient(180deg, rgba(123,63,240,.14), rgba(63,109,255,.05));
+      box-shadow:0 18px 50px rgba(95,70,235,.22);
+    }
+    .plan-badge {
+      position:absolute; top:-12px; left:2rem; padding:4px 12px; border-radius:999px;
+      font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+      color:#fff; background:var(--grad);
+    }
+    .plan-card h4 { font-size:1.1rem; font-weight:700; margin-bottom:.9rem; }
+    .plan-price { font-size:2.6rem; font-weight:800; letter-spacing:-1.5px; line-height:1; }
+    .plan-price span { font-size:.95rem; font-weight:500; letter-spacing:0; color:var(--text-muted); }
+    .plan-card ul { list-style:none; margin:1.5rem 0 0; display:flex; flex-direction:column; gap:.65rem; }
+    .plan-card li { position:relative; padding-left:1.6rem; font-size:.92rem; color:var(--text-muted); line-height:1.5; }
+    .plan-card li::before {
+      content:''; position:absolute; left:0; top:.42em; width:.9rem; height:.5rem;
+      border-left:2px solid #8a7bff; border-bottom:2px solid #8a7bff; transform:rotate(-45deg);
+    }
+    .plan-note {
+      margin-top:1.25rem; padding:1rem 1.25rem; border-radius:14px; border:1px dashed rgba(120,130,255,.3);
+      font-size:.92rem; color:var(--text-muted);
+    }
+    .plan-note strong { color:var(--text-main); }
+
+    .price-groups { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
+    .price-group {
+      padding:2rem; border-radius:20px; border:1px solid var(--border); background:var(--card-bg);
+    }
+    .price-group-head { display:flex; align-items:center; gap:.9rem; margin-bottom:1.25rem; }
+    .price-group-head .service-icon { margin:0; width:44px; height:44px; flex:none; border-radius:12px; }
+    .price-group-head .service-icon svg { width:22px; height:22px; }
+    .price-group-head h4 { font-size:1.1rem; font-weight:700; line-height:1.3; }
+    .price-group-head p { font-size:.85rem; color:var(--text-dim); line-height:1.4; }
+    .price-row {
+      display:flex; justify-content:space-between; align-items:baseline; gap:1.25rem;
+      padding:.95rem 0; border-top:1px solid var(--border);
+    }
+    .price-row-name { font-size:.95rem; font-weight:600; }
+    .price-row-name small { display:block; font-size:.83rem; font-weight:400; color:var(--text-muted); line-height:1.5; margin-top:.2rem; }
+    .price-row-amount { flex:none; text-align:right; font-weight:700; font-size:1.02rem; white-space:nowrap; }
+    .price-row-amount small { display:block; font-size:.72rem; font-weight:500; color:var(--text-dim); text-transform:uppercase; letter-spacing:.06em; }
+    .price-group.wide { grid-column:1 / -1; }
+    .price-group.wide .price-rows { display:grid; grid-template-columns:1fr 1fr; column-gap:2.5rem; }
+
+    .terms-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+    .term-card { padding:1.25rem 1.3rem; border-radius:16px; border:1px solid var(--border); background:var(--card-bg); }
+    .term-card h4 { font-size:.95rem; font-weight:700; margin-bottom:.35rem; }
+    .term-card p { font-size:.86rem; color:var(--text-muted); line-height:1.55; }
+
+    .pricing-cta {
+      margin-top:3.5rem; padding:2rem 2.25rem; border-radius:20px;
+      display:flex; align-items:center; justify-content:space-between; gap:2rem;
+      border:1px solid rgba(120,130,255,.28);
+      background:linear-gradient(135deg, rgba(63,109,255,.1), rgba(196,76,224,.08));
+    }
+    .pricing-cta h4 { font-size:1.2rem; font-weight:700; margin-bottom:.3rem; }
+    .pricing-cta p { font-size:.93rem; color:var(--text-muted); }
+    .pricing-cta .btn-primary { flex:none; }
+
+    @media (max-width:1000px) {
+      .size-grid, .terms-grid { grid-template-columns:repeat(2,1fr); }
+      .plans-grid { grid-template-columns:1fr; max-width:520px; margin:0 auto; }
+      .price-groups { grid-template-columns:1fr; }
+      .price-group.wide .price-rows { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .pricing-sub-title { margin-top:3rem; }
+      .size-grid { gap:.75rem; }
+      .size-card { padding:1rem; }
+      .terms-grid { grid-template-columns:1fr; }
+      .plan-card { padding:2rem 1.5rem; }
+      .price-group { padding:1.5rem 1.25rem; }
+      .pricing-cta { flex-direction:column; align-items:stretch; text-align:left; padding:1.5rem; }
+    }
+    @media (max-width:420px) {
+      .price-row { flex-direction:column; gap:.35rem; }
+      .price-row-amount { text-align:left; }
+      .price-row-amount small { display:inline; margin:0 .35rem; }
+      .price-row-amount small:first-child { margin-left:0; }
+    }
+
     /* ─── CTA ─── */
     #cta {
       text-align:center; padding:8rem 5%;
@@ -627,6 +731,7 @@
     <li><a href="#process">How It Works</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#case-study">Case Study</a></li>
+    <li><a href="#pricing">Pricing</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="mailto:admin@atreloefficiency.com?subject=Solicitud%20de%20Consulta%20-%20Atrelo%20Efficiency&body=Hola%20Atrelo%20Efficiency%2C%0A%0AMe%20interesa%20agendar%20una%20consulta%20para%20hablar%20sobre%20c%C3%B3mo%20pueden%20ayudar%20a%20mi%20negocio.%0A%0ANombre%3A%20%0AEmpresa%3A%20%0ATel%C3%A9fono%3A%20%0A%C3%81rea%20de%20inter%C3%A9s%3A%20(Custom%20Software%20Development%20%2F%20AI%20Automation%20%2F%20CRM%20%2F%20Web%20Development)%0A%0ADescripci%C3%B3n%20breve%20de%20lo%20que%20necesito%3A%0A%0AGracias%2C" class="nav-cta">Book a Consultation</a>
@@ -641,6 +746,7 @@
   <a href="#process" style="color:var(--text-main);text-decoration:none;font-size:1.5rem;font-weight:600;">How It Works</a>
   <a href="#about" style="color:var(--text-main);text-decoration:none;font-size:1.5rem;font-weight:600;">About</a>
   <a href="#case-study" style="color:var(--text-main);text-decoration:none;font-size:1.5rem;font-weight:600;">Case Study</a>
+  <a href="#pricing" style="color:var(--text-main);text-decoration:none;font-size:1.5rem;font-weight:600;">Pricing</a>
   <a href="#contact" style="color:var(--text-main);text-decoration:none;font-size:1.5rem;font-weight:600;">Contact</a>
   <a href="mailto:admin@atreloefficiency.com?subject=Solicitud%20de%20Consulta%20-%20Atrelo%20Efficiency&body=Hola%20Atrelo%20Efficiency%2C%0A%0AMe%20interesa%20agendar%20una%20consulta%20para%20hablar%20sobre%20c%C3%B3mo%20pueden%20ayudar%20a%20mi%20negocio.%0A%0ANombre%3A%20%0AEmpresa%3A%20%0ATel%C3%A9fono%3A%20%0A%C3%81rea%20de%20inter%C3%A9s%3A%20(Custom%20Software%20Development%20%2F%20AI%20Automation%20%2F%20CRM%20%2F%20Web%20Development)%0A%0ADescripci%C3%B3n%20breve%20de%20lo%20que%20necesito%3A%0A%0AGracias%2C" class="btn-primary">Book a Consultation</a>
 </div>
@@ -1038,6 +1144,178 @@
   </div>
 </section>
 
+<!-- ═══════════════════════════ PRICING ═══════════════════════════ -->
+<section id="pricing">
+  <div class="pricing-wrap">
+    <div class="services-header reveal" style="margin-bottom:0;">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">Clear, upfront <span class="accent">pricing</span></h2>
+      <p class="section-sub">Prices shown are starting prices for micro businesses (1–5 employees). Your final quote depends on your team size and what you need — we'll confirm it on a free call.</p>
+    </div>
+
+    <!-- Business size -->
+    <h3 class="pricing-sub-title reveal">How pricing scales<small>Based on the size of your business.</small></h3>
+    <div class="size-grid">
+      <div class="size-card reveal reveal-delay-1">
+        <h4>Micro</h4><div class="size-emp">1–5 employees</div><div class="size-mult">Base price</div>
+      </div>
+      <div class="size-card reveal reveal-delay-2">
+        <h4>Small business</h4><div class="size-emp">6–25 employees</div><div class="size-mult">Base × 1.5</div>
+      </div>
+      <div class="size-card reveal reveal-delay-3">
+        <h4>Mid-size</h4><div class="size-emp">26–100 employees</div><div class="size-mult">Base × 2.5</div>
+      </div>
+      <div class="size-card reveal reveal-delay-4">
+        <h4>Corporate &amp; government</h4><div class="size-emp">Custom scope</div><div class="size-mult">Custom quote</div>
+      </div>
+    </div>
+
+    <!-- Atrelo CRM -->
+    <h3 class="pricing-sub-title reveal">Atrelo CRM<small>Our own system to manage your clients, sales, and follow-ups.</small></h3>
+    <div class="plans-grid">
+      <div class="plan-card reveal reveal-delay-1">
+        <h4>Essential</h4>
+        <div class="plan-price">$79<span> /month</span></div>
+        <ul>
+          <li>Contacts &amp; client records</li>
+          <li>Sales pipeline</li>
+          <li>Reminders</li>
+        </ul>
+      </div>
+      <div class="plan-card featured reveal reveal-delay-2">
+        <span class="plan-badge">Most popular</span>
+        <h4>Pro</h4>
+        <div class="plan-price">$149<span> /month</span></div>
+        <ul>
+          <li>Everything in Essential</li>
+          <li>WhatsApp automations</li>
+          <li>Email automations</li>
+        </ul>
+      </div>
+      <div class="plan-card reveal reveal-delay-3">
+        <h4>AI</h4>
+        <div class="plan-price">$249<span> /month</span></div>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>AI agent that replies to your clients</li>
+          <li>Automatic AI follow-ups</li>
+        </ul>
+      </div>
+    </div>
+    <p class="plan-note reveal"><strong>Setup, data migration &amp; training:</strong> from $300 (one-time payment).</p>
+
+    <!-- Services -->
+    <h3 class="pricing-sub-title reveal">Services<small>Starting prices — every project is scoped to your business.</small></h3>
+    <div class="price-groups">
+      <div class="price-group reveal">
+        <div class="price-group-head">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#7b8fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div><h4>Websites</h4><p>Mobile-ready sites that bring in clients.</p></div>
+        </div>
+        <div class="price-row">
+          <div class="price-row-name">Professional website<small>Mobile-friendly, WhatsApp button, contact form, basic SEO.</small></div>
+          <div class="price-row-amount"><small>from</small>$500</div>
+        </div>
+        <div class="price-row">
+          <div class="price-row-name">Website with automations<small>WhatsApp, online booking, forms connected to your CRM.</small></div>
+          <div class="price-row-amount"><small>from</small>$1,200</div>
+        </div>
+        <div class="price-row">
+          <div class="price-row-name">Hosting &amp; maintenance</div>
+          <div class="price-row-amount">$40<small>/month</small></div>
+        </div>
+      </div>
+
+      <div class="price-group reveal">
+        <div class="price-group-head">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#7b8fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <div><h4>WhatsApp AI Chatbot</h4><p>Answers clients 24/7, books appointments, shares prices, and follows up.</p></div>
+        </div>
+        <div class="price-row">
+          <div class="price-row-name">Setup</div>
+          <div class="price-row-amount"><small>from</small>$800</div>
+        </div>
+        <div class="price-row">
+          <div class="price-row-name">Monthly service</div>
+          <div class="price-row-amount"><small>from</small>$120<small>/month</small></div>
+        </div>
+      </div>
+
+      <div class="price-group reveal">
+        <div class="price-group-head">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#7b8fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <div><h4>AI Automations</h4><p>Take repetitive tasks off your team's plate.</p></div>
+        </div>
+        <div class="price-row">
+          <div class="price-row-name">Single automation<small>e.g. a form that saves the client and sends them an automatic message.</small></div>
+          <div class="price-row-amount"><small>from</small>$450</div>
+        </div>
+        <div class="price-row">
+          <div class="price-row-name">Package of 3–5 automations</div>
+          <div class="price-row-amount"><small>from</small>$1,500</div>
+        </div>
+      </div>
+
+      <div class="price-group reveal">
+        <div class="price-group-head">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#7b8fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><h4>Additional work</h4><p>Changes and extra work outside the agreed scope.</p></div>
+        </div>
+        <div class="price-row">
+          <div class="price-row-name">Hourly rate</div>
+          <div class="price-row-amount">$60<small>/hour</small></div>
+        </div>
+      </div>
+
+      <div class="price-group wide reveal">
+        <div class="price-group-head">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#7b8fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="9" height="9" rx="1"/><rect x="13" y="2" width="9" height="9" rx="1"/><rect x="2" y="13" width="9" height="9" rx="1"/><rect x="13" y="13" width="9" height="9" rx="1"/></svg></div>
+          <div><h4>Custom Software</h4><p>Quoted per project. Example: the shop management system we built for Euromecanico Corp.</p></div>
+        </div>
+        <div class="price-rows">
+          <div class="price-row">
+            <div class="price-row-name">Simple tool<small>One module (e.g. bookings or inventory) with a dashboard.</small></div>
+            <div class="price-row-amount">$2,500–$4,000</div>
+          </div>
+          <div class="price-row">
+            <div class="price-row-name">Multi-module system<small>3–5 modules with users and roles.</small></div>
+            <div class="price-row-amount">$5,000–$10,000</div>
+          </div>
+          <div class="price-row">
+            <div class="price-row-name">Complete management system<small>Clients, inventory, invoicing, and reports.</small></div>
+            <div class="price-row-amount">$10,000–$20,000</div>
+          </div>
+          <div class="price-row">
+            <div class="price-row-name">Mobile app<small>Added to any system.</small></div>
+            <div class="price-row-amount"><small>adds</small>$4,000–$8,000</div>
+          </div>
+          <div class="price-row">
+            <div class="price-row-name">Software maintenance</div>
+            <div class="price-row-amount">$150–$500<small>/month</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment terms -->
+    <h3 class="pricing-sub-title reveal">Payment terms</h3>
+    <div class="terms-grid">
+      <div class="term-card reveal reveal-delay-1"><h4>Standard projects</h4><p>50% to start, 50% on delivery.</p></div>
+      <div class="term-card reveal reveal-delay-2"><h4>Projects over $5,000</h4><p>40% to start, 30% at the midpoint, 30% on delivery.</p></div>
+      <div class="term-card reveal reveal-delay-3"><h4>Third-party costs</h4><p>Hosting, licenses, and third-party services are billed separately.</p></div>
+      <div class="term-card reveal reveal-delay-4"><h4>Scope changes</h4><p>Changes outside the agreed scope are billed hourly.</p></div>
+    </div>
+
+    <div class="pricing-cta reveal">
+      <div>
+        <h4>Need custom software or a corporate quote?</h4>
+        <p>Book a free call — tell us your type of business, team size, and the problem you want to solve.</p>
+      </div>
+      <a href="#contact" class="btn-primary">Get a Free Quote →</a>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════════════════ CTA ═══════════════════════════ -->
 <section id="cta" style="padding:0;">
   <div style="padding:8rem 5%; position:relative; overflow:hidden;">
@@ -1091,14 +1369,25 @@
         <label for="cf-phone">Phone</label>
         <input id="cf-phone" name="phone" type="tel" autocomplete="tel">
       </div>
-      <div class="full">
+      <div>
         <label for="cf-service">What do you need?</label>
         <select id="cf-service" name="service">
-          <option>Custom Software Development</option>
+          <option>Website</option>
+          <option>WhatsApp AI Chatbot</option>
           <option>AI Automation</option>
-          <option>CRM Solutions</option>
-          <option>Web Development</option>
+          <option>Atrelo CRM</option>
+          <option>Custom Software Development</option>
           <option>Not sure yet</option>
+        </select>
+      </div>
+      <div>
+        <label for="cf-size">Team size</label>
+        <select id="cf-size" name="team_size">
+          <option>1–5 employees</option>
+          <option>6–25 employees</option>
+          <option>26–100 employees</option>
+          <option>100+ / Corporate</option>
+          <option>Government</option>
         </select>
       </div>
       <div class="full">
@@ -1148,6 +1437,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#process">How It Works</a></li>
         <li><a href="#case-study">Case Study</a></li>
+        <li><a href="#pricing">Pricing</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
