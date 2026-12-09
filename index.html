@@ -1349,9 +1349,7 @@
         <li><span>Location</span>Puerto Rico</li>
       </ul>
     </div>
-    <form id="contact-form" class="contact-form reveal" action="https://formsubmit.co/admin@atreloefficiency.com" method="POST">
-      <input type="hidden" name="_subject" value="New inquiry from atreloefficiency.com">
-      <input type="hidden" name="_template" value="table">
+    <form id="contact-form" class="contact-form reveal" method="POST" novalidate>
       <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div>
         <label for="cf-name">Name *</label>
@@ -1584,23 +1582,37 @@
     if (event.matches) setMenuOpen(false);
   });
 
-  /* ── Contact form (FormSubmit → admin@atreloefficiency.com) ── */
+  /* ── Contact form → Google Apps Script (apps-script/contact-form.gs):
+        saves the lead in the "Leads Atrelo" sheet, emails admin@ and auto-replies to the client. ── */
+  const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycby-MKQvzV0RPlCnqKZyM9YCVxm5nWgQFtkawQaOpTPOpuYRRaW26MCetALVhXwJfJGTag/exec';
   const contactForm = document.getElementById('contact-form');
   contactForm.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = contactForm.querySelector('button[type="submit"]');
     const status = contactForm.querySelector('.form-status');
-    btn.disabled = true; status.className = 'form-status full'; status.textContent = 'Sending…';
+    status.className = 'form-status full';
+    if (!contactForm.checkValidity()) {
+      contactForm.reportValidity();
+      return;
+    }
+    btn.disabled = true; status.textContent = 'Sending…';
+    const body = new URLSearchParams(new FormData(contactForm));
+    body.set('page', location.href);
     try {
-      const res = await fetch('https://formsubmit.co/ajax/admin@atreloefficiency.com', {
-        method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(contactForm)
-      });
+      // URL-encoded body = "simple" CORS request, so no preflight; Apps Script answers with JSON.
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', body });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === 'false' || data.success === false) throw new Error(data.message || 'Request failed');
+      if (!res.ok || !data.ok) throw new Error(data.error || 'request_failed');
       contactForm.reset();
-      status.classList.add('ok'); status.textContent = "Thanks! Your message was sent — we'll reply within one business day.";
+      status.classList.add('ok');
+      status.textContent = "Thanks! Your message was sent — check your inbox for our confirmation. We'll reply within one business day.";
     } catch (err) {
-      status.classList.add('err'); status.textContent = 'Something went wrong. Please email admin@atreloefficiency.com or message us on WhatsApp.';
+      status.classList.add('err');
+      status.textContent = err.message === 'invalid'
+        ? 'Please check your name, email, and message and try again.'
+        : err.message === 'rate_limited'
+          ? 'You just sent us a few messages — please wait a few minutes or message us on WhatsApp.'
+          : 'Something went wrong. Please email admin@atreloefficiency.com or message us on WhatsApp.';
     } finally { btn.disabled = false; }
   });
 
