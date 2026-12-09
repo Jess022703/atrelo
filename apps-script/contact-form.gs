@@ -17,13 +17,14 @@
 const NOTIFY_TO = 'admin@atreloefficiency.com';
 const SHEET_NAME = 'Leads';
 const WHATSAPP_URL = 'https://wa.me/17879234248';
-const HEADERS = ['Fecha', 'Nombre', 'Empresa', 'Email', 'Teléfono', 'Servicio', 'Tamaño del equipo', 'Mensaje', 'Página'];
+const HEADERS = ['Fecha', 'Nombre', 'Empresa', 'Email', 'Teléfono', 'Servicio', 'Tamaño del equipo', 'Mensaje', 'Página', 'Nota'];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
   try {
-    // Honeypot: real visitors never fill this hidden field. Pretend success to bots.
-    if (p._honey) return json_({ ok: true });
+    // Honeypot: a hidden field real visitors never see. Browser autofill can still fill it,
+    // so a filled honeypot never drops the lead: it is saved and emailed, flagged as possible spam.
+    const suspicious = Boolean(p._honey || p.hp_check);
 
     const lead = {
       name: clean_(p.name, 120),
@@ -35,14 +36,21 @@ function doPost(e) {
       message: clean_(p.message, 5000),
       page: clean_(p.page, 300)
     };
+    lead.suspicious = suspicious;
     if (!lead.name || !lead.message || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email)) {
+      console.warn('Rejected: invalid fields', JSON.stringify({ name: !!lead.name, email: lead.email, message: !!lead.message }));
       return json_({ ok: false, error: 'invalid' });
     }
-    if (isRateLimited_(lead.email)) return json_({ ok: false, error: 'rate_limited' });
+    if (isRateLimited_(lead.email)) {
+      console.warn('Rejected: rate limited', lead.email);
+      return json_({ ok: false, error: 'rate_limited' });
+    }
 
     saveLead_(lead);
     notifyAdmin_(lead);
-    autoReply_(lead);
+    // No auto-reply for likely bots, so the address of a stranger is never mailed by a spam bot.
+    if (!suspicious) autoReply_(lead);
+    console.log('Lead processed', lead.email, suspicious ? '(possible spam)' : '');
     return json_({ ok: true });
   } catch (err) {
     console.error(err);
@@ -63,13 +71,14 @@ function saveLead_(lead) {
     if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(HEADERS);
-      sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
       sheet.setFrozenRows(1);
     }
+    // Keeps the header row current when columns are added later.
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
     // Leading apostrophe stops a value like "=HYPERLINK(...)" from running as a formula.
     const safe = v => (/^[=+\-@]/.test(v) ? "'" + v : v);
     sheet.appendRow([new Date(), lead.name, lead.company, lead.email, lead.phone, lead.service,
-      lead.teamSize, lead.message, lead.page].map(v => (typeof v === 'string' ? safe(v) : v)));
+      lead.teamSize, lead.message, lead.page, lead.suspicious ? 'Posible spam (campo oculto lleno)' : ''].map(v => (typeof v === 'string' ? safe(v) : v)));
   } finally {
     lock.releaseLock();
   }
@@ -97,7 +106,8 @@ function notifyAdmin_(lead) {
 
   MailApp.sendEmail({
     to: NOTIFY_TO,
-    subject: 'Nuevo lead: ' + lead.name + (lead.service ? ' — ' + lead.service : ''),
+    subject: (lead.suspicious ? '[Posible spam] ' : '') +
+      'Nuevo lead: ' + lead.name + (lead.service ? ' — ' + lead.service : ''),
     body: plain,
     htmlBody: html,
     replyTo: lead.email,
