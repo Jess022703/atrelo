@@ -1025,3 +1025,24 @@ footer { overflow: hidden; }
   .preview-photo { width: 3.5em; }
   .preview-copy > span { font-size: .86em; }
 }
+
+/* ─── WORK ─── */
+#work { border-top: var(--hairline); }
+.work-stage { margin-top: 2.5rem; }
+.work-stage video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
+.work-info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: .4rem 2rem; align-items: baseline; margin-top: 1.35rem; min-height: 4.2rem; }
+.work-info h3 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; }
+.work-info p { color: var(--text-muted); max-width: 34rem; text-wrap: pretty; }
+.work-info #work-note { grid-column: 2; font-size: .9rem; color: var(--text-dim); }
+.work-info #work-link { grid-column: 3; grid-row: 1; }
+.work-info [hidden] { display: none; }
+.work-list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 1.1rem; margin-top: 2.6rem; }
+.work-list a { display: block; color: var(--text-muted); text-decoration: none; }
+.work-list img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; opacity: .72; outline: 2px solid transparent; outline-offset: 3px; transition: opacity .2s; }
+.work-list span { display: block; margin-top: .7rem; font-size: 1rem; font-weight: 500; line-height: 1.3; }
+.work-list a:hover img, .work-list a[aria-current] img { opacity: 1; }
+.work-list a:hover, .work-list a[aria-current] { color: var(--text-main); }
+.work-list a[aria-current] img { outline-color: #aab7ff; }
+@media (max-width: 900px) { .work-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .work-info { grid-template-columns: 1fr; min-height: 9rem; align-content: start; } .work-info #work-note, .work-info #work-link { grid-column: 1; grid-row: auto; } .work-info #work-link { justify-self: start; } }
+@media (max-width: 600px) { .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem .9rem; } .work-stage video { border-radius: 8px; } }
+/* end work */
