@@ -115,3 +115,30 @@
   new ResizeObserver(schedule).observe(document.body);
   update();
 })();
+
+// Portfolio player. Without this script each project still opens its own video.
+(() => {
+  const video = document.querySelector('#work-video');
+  if (!video) return;
+  const links = document.querySelectorAll('.work-list a');
+  const [name, text, note, site] = ['name', 'text', 'note', 'link'].map(id => document.querySelector('#work-' + id));
+  links.forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    links.forEach(other => other.removeAttribute('aria-current'));
+    link.setAttribute('aria-current', 'true');
+    name.textContent = link.textContent;
+    text.textContent = link.dataset.text;
+    note.textContent = link.dataset.note || '';
+    note.hidden = !link.dataset.note;
+    site.hidden = !link.dataset.site;
+    if (link.dataset.site) site.href = link.dataset.site;
+    video.poster = link.getAttribute('href').replace('.mp4', '.webp');
+    video.src = link.getAttribute('href');
+    video.play().catch(() => {});
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    video.parentNode.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  }));
+  // Stop the sound once the player has left the screen.
+  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) video.pause(); }).observe(video);
+})();
